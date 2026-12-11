@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CB Strength" />
+  <title>CB Strength — 17M Soccer Center Back</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.45;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: max(14px, env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    main {
+      padding: 14px 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .alert-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .day-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .day-btn.active {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--accent);
+      color: #86efac;
+    }
+
+    .ex-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ex-card.done {
+      opacity: 0.72;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .ex-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid var(--muted);
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .ex-card.done .check-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+
+    .ex-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .ex-card.done .ex-name {
+      text-decoration: line-through;
+    }
+
+    .ex-meta {
+      font-size: 0.82rem;
+      color: #86efac;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .ex-muscles {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ex-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    .form-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      font-size: 0.8rem;
+    }
+
+    .form-box p {
+      margin: 4px 0;
+    }
+
+    .timer-banner {
+      position: sticky;
+      top: 66px;
+      z-index: 15;
+      background: #064e3b;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .timer-banner.active {
+      display: flex;
+    }
+
+    ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 5px;
+      font-size: 0.86rem;
+    }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px max(12px, env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-icon {
+      font-size: 1.05rem;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>CB Strength &amp; Speed</h1>
+        <div class="sub">17M • Center Back • Dec → June Preseason → Late Aug</div>
+      </div>
+      <select id="phaseSelect" aria-label="Training Phase">
+        <option value="winterBase">Dec–Mar: Base</option>
+        <option value="springPower">Apr–May: Power</option>
+        <option value="junePreseason">June: Preseason (2-Day)</option>
+        <option value="inSeason">Late Aug+: In-Season</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div id="sleepAlert" class="alert-warn" style="display:none;"></div>
+
+    <div id="timerBanner" class="timer-banner">
+      <div>
+        <strong>Rest Timer:</strong> <span id="timerDisplay">01:30</span>
+      </div>
+      <button class="btn btn-danger" onclick="stopTimer()">Stop</button>
+    </div>
+
+    <!-- TAB 1: WORKOUTS -->
+    <section id="view-workouts" class="view active">
+      <div class="card">
+        <div class="card-title" id="phaseTitle">Phase Overview</div>
+        <div class="muted" id="phaseDesc"></div>
+      </div>
+
+      <div class="day-tabs">
+        <button class="day-btn active" id="dayBtn-dayA" onclick="selectDay('dayA')">Day A<br><span style="font-size:0.72rem;font-weight:400;">Squat &amp; Row</span></button>
+        <button class="day-btn" id="dayBtn-dayB" onclick="selectDay('dayB')">Day B<br><span style="font-size:0.72rem;font-weight:400;">RDL &amp; Pull</span></button>
+        <button class="day-btn" id="dayBtn-dayC" onclick="selectDay('dayC')">Day C<br><span style="font-size:0.72rem;font-weight:400;">Lunge &amp; Core</span></button>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-top:0;">
+          <div>
+            <div class="card-title" id="workoutHeading" style="margin:0;">Full Body A</div>
+            <div class="muted" id="workoutSub"></div>
+          </div>
+          <button class="btn btn-ghost" onclick="resetCurrentDay()">Reset Checks</button>
+        </div>
+        <div class="muted" style="margin-top:8px;"><strong>Warm-Up (6–8 min):</strong></div>
+        <ul id="warmupList"></ul>
+      </div>
+
+      <div id="exerciseList"></div>
+
+      <div class="card">
+        <div class="card-title">Cool-Down (5 min)</div>
+        <ul id="cooldownList"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 2: SPEED & CARDIO -->
+    <section id="view-speed" class="view">
+      <div class="card">
+        <div class="card-title">Dec–Mar: Aerobic Base (2x/Week)</div>
+        <p class="muted">20–30 minutes on the stationary bike or treadmill at a conversational pace (you can speak in full sentences). Ideal on busy Tuesday/Thursday gym days.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Apr–May: Center-Back Plyometrics (2x/Week)</div>
+        <p class="muted">Do right after warm-up and <strong>before</strong> lifting on Mon &amp; Fri (rest 45–60s between sets; keep landings quiet and balanced):</p>
+        <ul>
+          <li><strong>Broad Jumps:</strong> 3 × 3–4 reps — stick a quiet 2-second two-foot landing for box clearances.</li>
+          <li><strong>Lateral Bounds:</strong> 3 × 4–5/side — push sideways and stick landing with knee aligned over foot for defensive cuts.</li>
+          <li><strong>Squat Jumps:</strong> 2–3 × 4 reps — pause 2–3 seconds between reps for aerial header leap.</li>
+          <li><strong>Pogo Hops:</strong> 2 × 12 quick ankle bounces — fast ground contact for first-step quickness.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Apr–May: Sprint &amp; Shuttle Intervals (2x/Week)</div>
+        <ul>
+          <li><strong>Session A (Acceleration + Braking):</strong> 6–10 rounds of 15–25 yd sprint at 85–90% effort with a controlled 2-step brake past the cone + 45–60s walk/jog rest.</li>
+          <li><strong>Session B (Center-Back Shuttles):</strong> 6–8 rounds of 10–15 yd out-and-back shuttle at 80–85% effort + 45–60s rest between rounds.</li>
+          <li><strong>Hamstring Rule:</strong> Never sprint through sharp hamstring tightness. On low-sleep days, swap for a 25-min easy bike spin.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROADMAP -->
+    <section id="view-roadmap" class="view">
+      <div class="card">
+        <div class="card-title">1. Dec – Mar: Offseason Base (3x/Week)</div>
+        <p class="muted">3 sets × 8–12 reps. Build clean technique, joint/tendon resilience, and steady muscle gain from 107 lbs using dumbbells, kettlebells, cables, pull-up bar, and bands.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Apr – May: Strength, Jumps &amp; Sprints (3x Lift + 2x Sprint)</div>
+        <p class="muted">Keep lifting 3x/week while adding controlled plyometrics before lifts and short 15–25 yd sprint/shuttle sessions on off-lift days.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">3. June – Mid-Aug: Preseason Transition (2x/Week)</div>
+        <p class="muted">Cut gym days to 2/week and reduce to <strong>2 working sets</strong> per exercise (leaving 2–3 reps in reserve) so your legs stay fresh for team practices and scrimmages.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">4. Late Aug+: In-Season Maintenance (1–2x/Week)</div>
+        <p class="muted">Short 30-min sessions early in the week (2 sets × 5–6 controlled reps) to protect strength without heavy match-day legs.</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: RECOVERY & FUEL -->
+    <section id="view-recovery" class="view">
+      <div class="card">
+        <div class="card-title">Sleep &amp; Body Weight Tracker</div>
+        <div class="row-between">
+          <span>Last Night's Sleep</span>
+          <strong id="sleepVal">5.0 hrs</strong>
+        </div>
+        <input id="sleepSlider" type="range" min="3" max="10" step="0.5" value="5.0" oninput="updateSleep(this.value)" />
+        <p class="muted">Target: Move up from ~5 hrs toward 7–8 hrs before June preseason so recovery and reaction speed stay strong.</p>
+
+        <div class="row-between" style="margin-top:14px;">
+          <span>Body Weight (lbs)</span>
+          <input id="weightInput" type="number" step="0.5" min="90" max="180" style="width:95px;" onchange="updateBodyWeight(this.value)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Simple Fueling (Built Around What You Like)</div>
+        <ul>
+          <li><strong>Protein at Meals:</strong> Chicken, beef, turkey, eggs, or fish to repair muscle and support gradual weight gain.</li>
+          <li><strong>Carbs for Training &amp; Matches:</strong> Pasta, potatoes, rice, corn, and peas to refill muscle glycogen.</li>
+          <li><strong>Veggies Without Broccoli/Peppers:</strong> Pair meat and pasta with peas, carrots, or corn—no broccoli or peppers required.</li>
+          <li><strong>School Organization Tip:</strong> Spend 5 minutes at night listing tomorrow's top 3 school tasks and packing your gym bag to cut stress and save sleep.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Safety &amp; Medical Disclaimer</div>
+        <p class="muted">This app is an educational fitness guide—not medical advice or in-person coaching. Consult a doctor before starting a new training program, and stop immediately if you feel sharp pain, joint pinching, or dizziness.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-bar">
+    <button class="nav-btn active" id="nav-workouts" onclick="switchTab('workouts')">
+      <span class="nav-icon">🏋️</span>
+      <span>Workouts</span>
+    </button>
+    <button class="nav-btn" id="nav-speed" onclick="switchTab('speed')">
+      <span class="nav-icon">⚡</span>
+      <span>Speed</span>
+    </button>
+    <button class="nav-btn" id="nav-roadmap" onclick="switchTab('roadmap')">
+      <span class="nav-icon">📅</span>
+      <span>Roadmap</span>
+    </button>
+    <button class="nav-btn" id="nav-recovery" onclick="switchTab('recovery')">
+      <span class="nav-icon">💤</span>
+      <span>Recovery</span>
+    </button>
+  </nav>
+
+  <script>
+    const PHASES = {
+      winterBase: {
+        title: "Dec–Mar: Offseason Base & Hypertrophy",
+        desc: "3 days/week Full Body • 3 working sets × 8–12 reps • Focus on clean form, tendon strength, and steady weight gain from 107 lbs.",
+        sets: 3,
+        showPlyo: false
+      },
+      springPower: {
+        title: "Apr–May: Spring Strength, Jumps & Sprints",
+        desc: "3 days/week Full Body + Pre-Lift Plyos & 2x Sprint/Shuttle sessions • 3 working sets on lifts.",
+        sets: 3,
+        showPlyo: true
+      },
+      junePreseason: {
+        title: "June: Preseason Transition (2-Day Gym)",
+        desc: "Cut to 2 gym days/week and 2 working sets per exercise (leave 2–3 reps in reserve) as field practices ramp up.",
+        sets: 2,
+        showPlyo: false
+      },
+      inSeason: {
+        title: "Late Aug+: In-Season Maintenance",
+        desc: "1–2 short sessions/week early in the week • 2 working sets × 5–6 reps to hold strength without heavy match legs.",
+        sets: 2,
+        showPlyo: false
+      }
+    };
+
+    const WORKOUTS = {
+      dayA: {
+        title: "Full Body A",
+        sub: "Monday • Lower Push, One-Arm Row, Flat DB Bench & Core",
+        warmup: [
+          "Stationary Bike: 3 min easy spin",
+          "World's Greatest Stretch: 5 slow reps/side",
+          "Glute Bridges: 2 × 10 (2-sec squeeze at top)",
+          "Band Pull-Aparts: 2 × 12–15 reps"
+        ],
+        exercises: [
+          {
+            id: "plyo_a",
+            name: "Spring Plyo: Broad Jump + Lateral Bounds",
+            reps: "3–4 Broad + 4/side Bounds",
+            rest: 60,
+            muscles: "Glutes, Quads, Hip Stabilizers (Center-Back Cut & Clear)",
+            cue: "Jump and stick a quiet, balanced landing with hips back and knee tracking over foot.",
+            avoid: "Letting knees cave inward on landing or rushing reps when tired.",
+            springOnly: true
+          },
+          {
+            id: "goblet_squat",
+            name: "Dumbbell Goblet Squat",
+            reps: "8–10",
+            rest: 90,
+            muscles: "Quads, Glutes, Adductors, Core",
+            cue: "Hold DB tight at chest, brace abs, push knees out in line with toes to parallel, drive through midfoot.",
+            avoid: "Rounding lower back at the bottom or lifting heels off the floor.",
+            springOnly: false
+          },
+          {
+            id: "db_row",
+            name: "One-Arm Dumbbell Row",
+            reps: "8–12 / arm",
+            rest: 75,
+            muscles: "Lats, Rhomboids, Rear Delts, Biceps",
+            cue: "Flat back with hand/knee on bench. Pull DB toward hip and squeeze shoulder blade.",
+            avoid: "Jerking weight with torso twist or shrugging shoulder to ear.",
+            springOnly: false
+          },
+          {
+            id: "db_bench",
+            name: "Dumbbell Flat Bench Press",
+            reps: "8–12",
+            rest: 75,
+            muscles: "Chest, Front Delts, Triceps",
+            cue: "Feet planted, shoulder blades tucked back, elbows at ~45° from torso. Press smoothly.",
+            avoid: "Flaring elbows straight out at 90° or bouncing dumbbells at bottom.",
+            springOnly: false
+          },
+          {
+            id: "woodchop",
+            name: "Cable Woodchopper / Pallof Press",
+            reps: "10–12 / side",
+            rest: 60,
+            muscles: "Obliques, Deep Core, Hip Rotators",
+            cue: "Brace ribs down and move smoothly without snapping through lower back.",
+            avoid: "Yanking heavy cable weight using lower-back momentum.",
+            springOnly: false
+          }
+        ],
+        cooldown: [
+          "Kneeling Hip Flexor Stretch: 30 sec/side",
+          "Bench / Doorway Chest Stretch: 30 sec/side",
+          "Child's Pose + Slow Breathing: 60 sec"
+        ]
+      },
+      dayB: {
+        title: "Full Body B",
+        sub: "Wednesday • Dumbbell RDL, Pull-Up / Lat Pulldown, OHP & Carries",
+        warmup: [
+          "Treadmill Walk / Light Jog: 3 min",
+          "Leg Swings (Front/Back & Side/Side): 10/leg",
+          "Cat-Cow Mobility: 8 slow reps",
+          "Band Face Pulls: 2 × 12 reps"
+        ],
+        exercises: [
+          {
+            id: "db_rdl",
+            name: "Dumbbell Romanian Deadlift (RDL)",
+            reps: "8–10",
+            rest: 90,
+            muscles: "Hamstrings, Glutes, Lower Back (Sprint Injury Shield)",
+            cue: "Soft fixed knee bend. Push hips straight back keeping DBs close to thighs until hamstring stretch.",
+            avoid: "Turning it into a squat or rounding lower back.",
+            springOnly: false
+          },
+          {
+            id: "lat_pull",
+            name: "Assisted Pull-Up or Cable Lat Pulldown",
+            reps: "8–12",
+            rest: 75,
+            muscles: "Lats, Upper Back, Biceps",
+            cue: "Pull shoulders down first, drive elbows to ribs toward upper chest, full stretch at top.",
+            avoid: "Swinging with momentum or cutting reps halfway.",
+            springOnly: false
+          },
+          {
+            id: "db_ohp",
+            name: "Dumbbell Overhead Press",
+            reps: "8–10",
+            rest: 75,
+            muscles: "Shoulders, Triceps, Upper Traps, Core",
+            cue: "Brace glutes and abs so ribs stay tucked. Press smoothly overhead.",
+            avoid: "Leaning way back and arching lower spine on tough reps.",
+            springOnly: false
+          },
+          {
+            id: "farmers_carry",
+            name: "Kettlebell / Dumbbell Farmer's Carry",
+            reps: "30–40 sec walk",
+            rest: 60,
+            muscles: "Grip, Traps, Obliques, Postural Stability (50/50 Duels)",
+            cue: "Stand tall, shoulders packed down/back, walk steadily without leaning side to side.",
+            avoid: "Slumping shoulders forward or rushing sloppy steps.",
+            springOnly: false
+          }
+        ],
+        cooldown: [
+          "Elevated Standing Hamstring Stretch: 30 sec/leg",
+          "Seated Figure-4 Glute Stretch: 30 sec/side",
+          "4-sec Inhale / 6-sec Exhale Breathing: 90 sec"
+        ]
+      },
+      dayC: {
+        title: "Full Body C",
+        sub: "Friday • Reverse Lunge, Cable Row, Incline Press & Dead Bug",
+        warmup: [
+          "Stationary Bike: 3–4 min",
+          "Banded Lateral Shuffles: 2 × 10 steps/way",
+          "Inchworms to Plank: 6 slow reps",
+          "Slow Calf Raises / Ankle Rocks: 12 reps"
+        ],
+        exercises: [
+          {
+            id: "plyo_c",
+            name: "Spring Plyo: Squat Jumps + Pogo Hops",
+            reps: "4–5 Squat Jumps + 12 Pogos",
+            rest: 60,
+            muscles: "Calves, Quads, Glutes (Aerial Header Leap & First Step)",
+            cue: "Reset 2–3 sec between vertical jumps; keep pogo hops light and bouncy on balls of feet.",
+            avoid: "Heavy, loud flat-footed landings.",
+            springOnly: true
+          },
+          {
+            id: "rev_lunge",
+            name: "Dumbbell Reverse Lunge",
+            reps: "8–10 / leg",
+            rest: 75,
+            muscles: "Quads, Glutes, Hamstrings, Single-Leg Balance",
+            cue: "Step back onto ball of back foot, drop back knee gently, push through front midfoot to stand.",
+            avoid: "Stepping too narrow like a tightrope or slamming back knee.",
+            springOnly: false
+          },
+          {
+            id: "cable_row",
+            name: "Cable Seated Row",
+            reps: "10–12",
+            rest: 75,
+            muscles: "Mid-Back, Lats, Rear Delts, Biceps",
+            cue: "Sit tall, pull handle to lower ribs, pause 1 sec with shoulder blades squeezed.",
+            avoid: "Rocking torso violently backward on every rep.",
+            springOnly: false
+          },
+          {
+            id: "incline_press",
+            name: "Dumbbell Incline Bench Press",
+            reps: "8–12",
+            rest: 75,
+            muscles: "Upper Chest, Front Delts, Triceps",
+            cue: "Set bench to low incline (15–30°), lower DBs under control to upper chest, press smoothly.",
+            avoid: "Setting incline too steep like a shoulder press.",
+            springOnly: false
+          },
+          {
+            id: "dead_bug",
+            name: "Dead Bug (or Forearm Plank)",
+            reps: "8–10 / side (or 35s)",
+            rest: 60,
+            muscles: "Transverse Abdominis, Deep Core",
+            cue: "Press lower back gently into floor as opposite arm and leg extend slowly.",
+            avoid: "Letting lower back arch off the mat.",
+            springOnly: false
+          }
+        ],
+        cooldown: [
+          "Side-Lying Quad Stretch: 30 sec/leg",
+          "Wall / Step Calf Stretch: 30 sec/side",
+          "Gentle Supine Trunk Twist: 25 sec/side"
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "cb_soccer_app_v1";
+    let state = loadState();
+    let currentDay = "dayA";
+    let timerInterval = null;
+    let remainingSec = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        phase: "winterBase",
+        done: [],
+        weights: {},
+        sleep: 5.0,
+        bodyWeight: 107.0
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.getElementById("nav-" + tab).classList.add("active");
+    }
+
+    function selectDay(dayKey) {
+      currentDay = dayKey;
+      ["dayA", "dayB", "dayC"].forEach(k => {
+        document.getElementById("dayBtn-" + k).classList.toggle("active", k === dayKey);
+      });
+      renderWorkout();
+    }
+
+    function toggleDone(exId) {
+      const idx = state.done.indexOf(exId);
+      if (idx >= 0) state.done.splice(idx, 1);
+      else state.done.push(exId);
+      saveState();
+      renderWorkout();
+    }
+
+    function resetCurrentDay() {
+      const ids = WORKOUTS[currentDay].exercises.map(e => e.id);
+      state.done = state.done.filter(id => !ids.includes(id));
+      saveState();
+      renderWorkout();
+    }
+
+    function updateWeight(exId, val) {
+      state.weights[exId] = val;
+      saveState();
+    }
+
+    function toggleInfo(exId) {
+      const box = document.getElementById("info-" + exId);
+      if (!box) return;
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function updateSleep(val) {
+      state.sleep = parseFloat(val);
+      saveState();
+      renderRecovery();
+    }
+
+    function updateBodyWeight(val) {
+      const parsed = parseFloat(val);
+      if (!isNaN(parsed)) {
+        state.bodyWeight = parsed;
+        saveState();
+      }
+    }
+
+    function startTimer(sec) {
+      clearInterval(timerInterval);
+      remainingSec = sec;
+      document.getElementById("timerBanner").classList.add("active");
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        remainingSec -= 1;
+        if (remainingSec <= 0) {
+          stopTimer();
+        } else {
+          updateTimerText();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      remainingSec = 0;
+      document.getElementById("timerBanner").classList.remove("active");
+    }
+
+    function updateTimerText() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function renderWorkout() {
+      const phaseObj = PHASES[state.phase] || PHASES.winterBase;
+      const dayObj = WORKOUTS[currentDay];
+      document.getElementById("phaseTitle").textContent = phaseObj.title;
+      document.getElementById("phaseDesc").textContent = phaseObj.desc;
+      document.getElementById("workoutHeading").textContent = dayObj.title;
+      document.getElementById("workoutSub").textContent = dayObj.sub;
+
+      document.getElementById("warmupList").innerHTML =
+        dayObj.warmup.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("cooldownList").innerHTML =
+        dayObj.cooldown.map(item => `<li>${item}</li>`).join("");
+
+      const visibleEx = dayObj.exercises.filter(ex => !ex.springOnly || phaseObj.showPlyo);
+      const listEl = document.getElementById("exerciseList");
+      listEl.innerHTML = visibleEx.map(ex => {
+        const isDone = state.done.includes(ex.id);
+        const wVal = state.weights[ex.id] || "";
+        return `
+          <div class="ex-card ${isDone ? "done" : ""}">
+            <div class="ex-top">
+              <button class="check-btn" onclick="toggleDone('${ex.id}')">${isDone ? "✓" : ""}</button>
+              <div>
+                <div class="ex-name">${ex.name}</div>
+                <div class="ex-meta">${phaseObj.sets} sets × ${ex.reps} • Rest ${ex.rest}s</div>
+                <div class="ex-muscles">${ex.muscles}</div>
+              </div>
+            </div>
+            <div class="ex-controls">
+              <input type="text" placeholder="Weight (e.g. 25s / 30lb)" value="${wVal}" style="width:145px;" onchange="updateWeight('${ex.id}', this.value)" />
+              <button class="btn btn-green" onclick="startTimer(${ex.rest})">${ex.rest}s Timer</button>
+              <button class="btn btn-ghost" onclick="toggleInfo('${ex.id}')">Form &amp; Cues</button>
+            </div>
+            <div id="info-${ex.id}" class="form-box" style="display:none;">
+              <p><strong>Form Cue:</strong> ${ex.cue}</p>
+              <p style="color:#fcd34d;"><strong>Avoid:</strong> ${ex.avoid}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRecovery() {
+      document.getElementById("sleepSlider").value = state.sleep;
+      document.getElementById("sleepVal").textContent = state.sleep.toFixed(1) + " hrs";
+      document.getElementById("weightInput").value = state.bodyWeight;
+
+      const alertEl = document.getElementById("sleepAlert");
+      if (state.sleep < 6.0) {
+        alertEl.style.display = "block";
+        alertEl.textContent = `Sleep logged at ${state.sleep.toFixed(1)} hrs: Keep 2–3 reps in reserve today and prioritize clean form over max weight.`;
+      } else {
+        alertEl.style.display = "none";
+      }
+    }
+
+    document.getElementById("phaseSelect").value = state.phase;
+    document.getElementById("phaseSelect").addEventListener("change", (e) => {
+      state.phase = e.target.value;
+      saveState();
+      renderWorkout();
+    });
+
+    renderWorkout();
+    renderRecovery();
+  </script>
+</body>
+</html>
